@@ -1,24 +1,24 @@
-# Logistics Dashboard - Power BI Implementation Guide
+# Dashboard de Logística - Guia de implementação no Power BI
 
-Follow these steps to complete your `DASH LOGISTICA.pbix` file using the `BASE LOGISTICA.csv` data.
+Siga estes passos para completar seu arquivo `DASH LOGISTICA.pbix` usando os dados de `BASE LOGISTICA.csv`.
 
-## 1. Data Import (Power Query)
-1. Open Power BI Desktop.
-2. Click **Get Data** > **Text/CSV**.
-3. Select `BASE LOGISTICA.csv`.
-4. In the preview, ensure the delimiter is set to **Semicolon (;)**.
-5. Click **Transform Data**.
-6. **Rename Table:** Change the table name to `Fato_Logistica`.
-7. **Format Date:**
-   - Right-click the `Data` column > **Change Type** > **Using Locale...**.
-   - Data Type: **Date**.
+## 1. Importação dos dados (Power Query)
+1. Abra o Power BI Desktop.
+2. Clique em **Get Data** > **Text/CSV**.
+3. Selecione `BASE LOGISTICA.csv`.
+4. Na prévia, confira se o delimitador está como **Semicolon (;)**.
+5. Clique em **Transform Data**.
+6. **Renomear a tabela:** mude o nome da tabela para `Fato_Logistica`.
+7. **Formatar a data:**
+   - Clique com o botão direito na coluna `Data` > **Change Type** > **Using Locale...**.
+   - Tipo de dado: **Date**.
    - Locale: **Portuguese (Brazil)**.
-8. **Format Numbers:**
-   - Ensure `Volume`, `Valor Faturamento`, and `Custo de Frete` are set to **Decimal Number**.
-9. Click **Close & Apply**.
+8. **Formatar os números:**
+   - Confira se `Volume`, `Valor Faturamento` e `Custo de Frete` estão como **Decimal Number**.
+9. Clique em **Close & Apply**.
 
-## 2. DAX Measures
-Create a new table for measures or add these to your `Fato_Logistica` table:
+## 2. Medidas DAX
+Crie uma nova tabela para as medidas ou adicione estas à sua tabela `Fato_Logistica`:
 
 ```dax
 -- FINANCIALS
@@ -68,15 +68,15 @@ COUNTROWS(
 )
 ```
 
-## 3. Visualization Mapping
-- **Map:** Use the "Filled Map" or "Azure Map". Use `Estado_Destino` as Location. Use `Faturamento Total` as Tooltip.
-- **KPI Cards:** Use `Faturamento Total`, `Margem Percentual`, `Volume Total`, and `Lead Time Médio`.
-- **Bar Chart:** `Transportadora` vs `Custo Frete Total`.
-- **Line Chart:** `Mes` vs `Faturamento Total` (ensure a Calendar table is connected for time intelligence).
+## 3. Mapeamento das visualizações
+- **Mapa:** use "Filled Map" ou "Azure Map". Use `Estado_Destino` como Location. Use `Faturamento Total` como Tooltip.
+- **Cards de KPI:** use `Faturamento Total`, `Margem Percentual`, `Volume Total` e `Lead Time Médio`.
+- **Gráfico de barras:** `Transportadora` vs `Custo Frete Total`.
+- **Gráfico de linhas:** `Mes` vs `Faturamento Total` (confira se uma tabela de calendário está conectada para a inteligência de tempo).
 
-## 4. Theme Configuration
-- Go to the **View** tab > Click the dropdown > **Browse for themes**.
-- Use the **Dark** theme or create a custom one with:
-  - Background: `#14161d`
-  - Accent 1: `#81ecff` (Cyan)
-  - Accent 2: `#b085ff` (Purple)
+## 4. Configuração do tema
+- Vá para a aba **View** > clique no dropdown > **Browse for themes**.
+- Use o tema **Dark** ou crie um personalizado com:
+  - Fundo: `#14161d`
+  - Destaque 1: `#81ecff` (ciano)
+  - Destaque 2: `#b085ff` (roxo)
